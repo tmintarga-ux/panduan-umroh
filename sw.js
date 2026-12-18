@@ -1,6 +1,6 @@
 // Network-first: selalu ambil versi terbaru, pakai cache saat offline (mis. sinyal lemah di Masjidil Haram)
-const CACHE='panduan-umroh-v1';
-self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/logo.svg','/icon-192.png'])))});
+const CACHE='panduan-umroh-v2';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['/','/logo-512.png','/icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
