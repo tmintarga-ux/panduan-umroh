@@ -38,6 +38,45 @@ const sapu=[...$$('#v-thawaf .doa')].find(d=>/Rabban/.test(d.textContent));
 if(sapu)sapu.insertAdjacentHTML('beforebegin',doa('Memulai Setiap Putaran (sejajar Hajar Aswad)','بِسْمِ اللهِ، اَللهُ أَكْبَرُ','Bismillah, Allahu Akbar','Dengan nama Allah, Allah Maha Besar.')+'<div style="height:10px"></div>');
 const dv=$('#v-doa');if(dv)dv.remove();
 
+/* ---------- 2b. Miqat bila ke Madinah dulu (mobil / kereta cepat) ---------- */
+const vm=$('#v-miqat');
+if(vm)vm.insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:16px">
+<h3><span class="tag">2.4</span>Jika ke Madinah Dulu, Lalu Umroh ke Makkah</h3>
+<p class="lead" style="margin-top:-2px">Kota Madinah berada di luar miqat. Jamaah yang berangkat dari Madinah ke Makkah untuk umroh berniat di miqat <b>Dzulhulaifah (Masjid Bir Ali)</b>, sekitar 11 km dari Masjid Nabawi (±15 menit berkendara). Niat tidak diucapkan di hotel, tetapi saat sampai di Bir Ali atau ketika melintasi zonanya.</p>
+<svg class="fig" viewBox="0 0 760 210" role="img" aria-label="Rute Madinah ke Makkah: mobil berhenti di Masjid Bir Ali, kereta cepat melintasi zona miqat Dzulhulaifah">
+<defs><linearGradient id="mz" x1="0" x2="1"><stop offset="0" stop-color="var(--gold)" stop-opacity="0"/><stop offset=".5" stop-color="var(--gold)" stop-opacity=".22"/><stop offset="1" stop-color="var(--gold)" stop-opacity="0"/></linearGradient></defs>
+<rect x="215" y="14" width="110" height="168" fill="url(#mz)"/>
+<line x1="270" y1="14" x2="270" y2="182" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="270" y="200" text-anchor="middle" class="lbl" style="fill:var(--gold)">Zona Miqat Dzulhulaifah</text>
+<path d="M70 70 L700 70" stroke="var(--accent)" stroke-width="3" fill="none"/>
+<path d="M70 130 L700 130" stroke="var(--blue)" stroke-width="3" stroke-dasharray="10 6" fill="none"/>
+<circle cx="70" cy="70" r="9" fill="var(--panel2)" stroke="var(--accent)" stroke-width="3"/><circle cx="70" cy="130" r="9" fill="var(--panel2)" stroke="var(--blue)" stroke-width="3"/>
+<text x="70" y="46" text-anchor="middle" class="lbl">Hotel Madinah</text><text x="70" y="158" text-anchor="middle" class="sm">Stasiun Madinah</text>
+<circle cx="270" cy="70" r="13" fill="var(--gold)"/><text x="270" y="74" text-anchor="middle" class="lbl" style="fill:#1b1503;font-size:10px">Niat</text>
+<text x="284" y="44" class="sm">Mobil/bus berhenti di Masjid Bir Ali</text>
+<circle cx="270" cy="130" r="13" fill="var(--gold)"/><text x="270" y="134" text-anchor="middle" class="lbl" style="fill:#1b1503;font-size:10px">Niat</text>
+<text x="400" y="122" class="sm">Kereta tidak berhenti; niat saat melintasi zona</text>
+<text x="520" y="62" class="sm">Talbiyah sepanjang jalan</text>
+<rect x="676" y="82" width="40" height="36" fill="var(--kaabah)" stroke="var(--kaabah-band)"/><rect x="676" y="90" width="40" height="5" fill="var(--kaabah-band)"/>
+<text x="696" y="160" text-anchor="middle" class="lbl">Makkah</text>
+<text x="120" y="96" class="sm">Mobil / bus</text><text x="120" y="152" class="sm" style="fill:var(--blue)">Kereta cepat Haramain</text>
+</svg>
+<div class="grid g2" style="margin-top:8px">
+<div class="card" style="margin:0"><h3>Naik Mobil / Bus</h3><ol class="steps">
+<li class="ok"><span class="n">1</span><div>Di hotel: mandi sunah, pakai wewangian di badan, lalu kenakan pakaian ihram. <span class="pill l">Laki-laki</span> tanpa pakaian dalam.</div></li>
+<li class="ok"><span class="n">2</span><div>Berhenti di <b>Masjid Bir Ali</b>. Shalat wajib bila sudah masuk waktunya; jika tidak, shalat sunah wudhu atau tahiyatul masjid.</div></li>
+<li class="ok"><span class="n">3</span><div>Kembali ke kendaraan, ucapkan niat <b>"Labbaika 'umratan"</b>, lalu bertalbiyah sepanjang jalan ke Makkah.</div></li>
+<li class="ok"><span class="n">4</span><div>Lansia atau yang sulit turun boleh berniat dari dalam kendaraan saat di Bir Ali; niatnya tetap sah.</div></li>
+</ol></div>
+<div class="card" style="margin:0"><h3>Naik Kereta Cepat Haramain</h3><ol class="steps">
+<li class="ok"><span class="n">1</span><div>Siapkan ihram di hotel sebelum ke stasiun: mandi, wewangian di badan, kenakan pakaian ihram. Pakaian biasa simpan di tas.</div></li>
+<li class="ok"><span class="n">2</span><div>Kereta <b>tidak berhenti di Bir Ali</b>. Berniat ketika kereta melintasi atau sejajar dengan zona miqat Dzulhulaifah, tak lama setelah kereta berangkat dari Madinah.</div></li>
+<li class="ok"><span class="n">3</span><div>Agar tidak terlewat, boleh berniat sesaat setelah kereta mulai berjalan. Berniat sedikit sebelum batas miqat tetap sah; yang tidak boleh adalah melewatinya tanpa niat.</div></li>
+<li class="ok"><span class="n">4</span><div>Pilihan lain: naik mobil dulu ke Masjid Bir Ali untuk shalat dan niat, baru setelah itu ke stasiun.</div></li>
+<li class="ok"><span class="n">5</span><div>Bertalbiyah di kereta. Sejak niat diucapkan, semua <a href="#larangan" data-go="larangan" style="color:var(--accent)">larangan ihram</a> berlaku.</div></li>
+</ol></div>
+</div></div>`);
+
 /* ---------- 3. Checklist Umroh (indeks lama dipertahankan agar centang tidak hilang) ---------- */
 const KEY='umroh:bawa';let bawa=load(KEY);
 const IT={0:'Paspor (masa berlaku > 6 bulan) & visa umroh',11:'Kartu vaksin meningitis (ICV / buku kuning)',12:'Bukti terdaftar di Siskopatuh (Kemenag)',1:'Tiket pesawat pergi–pulang',2:'Tiket kereta cepat Haramain (Makkah → Madinah)',3:'Voucher hotel Makkah & Madinah',13:'eSIM / kartu data untuk Arab Saudi',
