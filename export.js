@@ -31,7 +31,7 @@ const st=document.createElement('style');st.textContent=`
  .band{break-after:avoid}
  .grid.g2,.grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  .kpis{grid-template-columns:repeat(4,minmax(0,1fr))!important}
- .journey{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ .journey{grid-template-columns:repeat(6,minmax(0,1fr))!important}
  .jstep::before{display:block!important}.jstep:first-child::before{display:none!important}
  .counter{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  a{color:inherit!important;text-decoration:none!important}

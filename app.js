@@ -51,20 +51,18 @@ function sel(b){const ar=b.closest('.doa').querySelector('.ar');const r=document
 
 /* ---------- Journey ---------- */
 const J=[
- ['miqat','i-pin','Miqat','Mandi & pakai ihram','2'],
- ['ihram','i-cloth','Niat & Talbiyah','Labbaika \'umratan','1.4'],
- ['thawaf','i-home','Masuk Masjid','Doa masuk masjid','3'],
- ['thawaf','i-kaabah','Thawaf','7 putaran','3.3'],
- ['maqam','i-pray','Shalat 2 Rakaat','Belakang Maqam Ibrahim','3.4'],
- ['maqam','i-count','Zamzam','Minum & berdoa','3.4.4'],
- ['sai','i-hill','Sa\'i','Shafa → Marwah 7×','3.5'],
+ ['ihram','i-cloth','Ihram','Mandi, pakai ihram, niat & talbiyah','1'],
+ ['miqat','i-pin','Miqat','Mulai berihram di batas miqat','2'],
+ ['thawaf','i-kaabah','Thawaf','Masuk masjid, 7 putaran','3'],
+ ['maqam','i-pray','Maqam Ibrahim & Zamzam','Shalat 2 rakaat, minum zamzam','3.4'],
+ ['sai','i-hill','Sa\'i Shafa–Marwah','Shafa → Marwah 7×','3.5'],
  ['tahallul','i-cut','Tahallul','Cukur / potong rambut','3.6']
 ];
-const prog=store.get('prog',[]);
+const prog=store.get('prog2',[]);
 $('#journey').innerHTML=J.map((j,i)=>`<button class="jstep${prog.includes(i)?' done':''}" data-go="${j[0]}" data-i="${i}"><span class="ic"><svg style="stroke:var(--gold);fill:none;stroke-width:1.5"><use href="#${j[1]}"/></svg></span><span class="k">${j[4]}</span><b>${j[2]}</b><small>${j[3]}</small></button>`).join('');
-$('#progress').innerHTML=J.map((j,i)=>`<label><input type="checkbox" id="pg${i}" data-i="${i}"${prog.includes(i)?' checked':''}><span>${i+1}. ${j[2]} <span class="muted">· ${j[3]}</span></span></label>`).join('');
-function updProg(){const ids=$$('#progress input').filter(x=>x.checked).map(x=>+x.dataset.i);store.set('prog',ids);
-  $('#progBar').style.width=(ids.length/8*100)+'%';$('#progTxt').textContent=ids.length+' dari 8 tahap'+(ids.length===8?' · Alhamdulillah, umroh selesai':'');
+$('#progress').innerHTML=J.map((j,i)=>`<label><input type="checkbox" id="pg${i}" data-i="${i}"${prog.includes(i)?' checked':''}><span>${j[4]}. ${j[2]} <span class="muted">· ${j[3]}</span></span></label>`).join('');
+function updProg(){const ids=$$('#progress input').filter(x=>x.checked).map(x=>+x.dataset.i);store.set('prog2',ids);
+  $('#progBar').style.width=(ids.length/J.length*100)+'%';$('#progTxt').textContent=ids.length+' dari '+J.length+' tahap'+(ids.length===J.length?' · Alhamdulillah, umroh selesai':'');
   $$('.jstep').forEach(s=>s.classList.toggle('done',ids.includes(+s.dataset.i)))}
 $$('#progress input').forEach(x=>x.onchange=updProg); updProg();
 
