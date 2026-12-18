@@ -51,8 +51,8 @@ function sel(b){const ar=b.closest('.doa').querySelector('.ar');const r=document
 
 /* ---------- Journey ---------- */
 const J=[
- ['ihram','i-cloth','Ihram','Mandi, pakai ihram, niat & talbiyah','1'],
- ['miqat','i-pin','Miqat','Mulai berihram di batas miqat','2'],
+ ['ihram','i-cloth','Ihram','Mandi, lalu pakai ihram','1'],
+ ['miqat','i-pin','Miqat','Niat & talbiyah','2'],
  ['thawaf','i-home','Masuk Masjid','Baca doa masuk masjid','3'],
  ['thawaf','i-kaabah','Thawaf','Mengelilingi Ka\'bah 7 putaran','3.1'],
  ['maqam','i-pray','Maqam Ibrahim & Zamzam','Shalat 2 rakaat, minum zamzam','3.2'],
