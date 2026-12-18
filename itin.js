@@ -38,6 +38,16 @@ const sapu=[...$$('#v-thawaf .doa')].find(d=>/Rabban/.test(d.textContent));
 if(sapu)sapu.insertAdjacentHTML('beforebegin',doa('Memulai Setiap Putaran (sejajar Hajar Aswad)','بِسْمِ اللهِ، اَللهُ أَكْبَرُ','Bismillah, Allahu Akbar','Dengan nama Allah, Allah Maha Besar.')+'<div style="height:10px"></div>');
 const dv=$('#v-doa');if(dv)dv.remove();
 
+/* ---------- 2a. Pola dzikir & doa di bukit: keterangan tiap langkah ---------- */
+const pat=$('#pattern');
+if(pat){
+  const DZ='Takbir 3× & tahlil',DO='Bebas, atau pilih <a href="#lsCard" class="lsgo" style="color:var(--accent)">referensi doa tiap lintasan</a>';
+  const P=[['Dzikir',DZ],['Doa',DO],['Dzikir',DZ],['Doa',DO],['Dzikir',DZ]];
+  pat.style.cssText='display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:6px 0 14px';
+  pat.innerHTML=P.map((x,i)=>`<div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px"><span class="pill ${x[0]==='Dzikir'?'s':'w'}" style="font-size:.8rem;padding:6px 12px;margin:0">${i+1}. ${x[0]}</span><small class="muted" style="font-size:.76rem;line-height:1.35;padding-left:4px">${x[1]}</small></div>`).join('');
+  pat.addEventListener('click',e=>{const a=e.target.closest('.lsgo');if(!a)return;e.preventDefault();const c=$('#lsCard');if(c)c.scrollIntoView({behavior:'smooth',block:'start'})});
+}
+
 /* ---------- 2b. Miqat bila ke Madinah dulu (mobil / kereta cepat) ---------- */
 const vm=$('#v-miqat');
 if(vm)vm.insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:16px">
