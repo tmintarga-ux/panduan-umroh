@@ -102,6 +102,18 @@ if(vm)vm.insertAdjacentHTML('beforeend',`<div class="card" style="margin-top:16p
 </ol></div>
 </div></div>`);
 
+/* ---------- 2c. Bagikan link aplikasi ke WhatsApp ---------- */
+const tbar=$('.toolbar');
+if(tbar){
+  const URL_APP='https://panduan-umroh.vercel.app';
+  const MSG="Assalamu'alaikum. Ini aplikasi Panduan Umroh Sesuai Sunah untuk jamaah: tata cara, doa, penghitung thawaf & sa'i, dan checklist persiapan.\n\nBuka di HP, lalu simpan ke layar utama:\n"+URL_APP;
+  const wa=document.createElement('a');wa.className='chip btn';wa.id='tWa';
+  wa.href='https://wa.me/?text='+encodeURIComponent(MSG);wa.target='_blank';wa.rel='noopener';
+  wa.style.cssText='text-decoration:none;color:inherit';
+  wa.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:1.8"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 1.9 2.4 4.2 4.6 4.8l1.2-1.3 1.6.8"/></svg><span>BAGIKAN KE WA</span>';
+  tbar.prepend(wa);
+}
+
 /* ---------- 3. Checklist Umroh (indeks lama dipertahankan agar centang tidak hilang) ---------- */
 const KEY='umroh:bawa';let bawa=load(KEY);
 const IT={0:'Paspor (masa berlaku > 6 bulan) & visa umroh',11:'Kartu vaksin meningitis (ICV / buku kuning)',12:'Bukti terdaftar di Siskopatuh (Kemenag)',1:'Tiket pesawat pergi–pulang',2:'Tiket kereta cepat Haramain (Makkah → Madinah)',3:'Voucher hotel Makkah & Madinah',13:'eSIM / kartu data untuk Arab Saudi',
