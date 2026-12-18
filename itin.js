@@ -27,7 +27,7 @@ if(alat){
   alat.remove();
 }
 /* tautan lama ke menu yang dihapus */
-$$('#v-thawaf p.muted').forEach(p=>{if(p.querySelector('[data-go="alat"]'))p.innerHTML='Kesalahan seputar thawaf (3.3.7) dirangkum di modul <a href="#kesalahan" data-go="kesalahan" style="color:var(--accent)">Kesalahan Umum</a>. Penghitung putaran ada di bagian atas menu ini.'});
+$$('#v-thawaf p.muted').forEach(p=>{if(p.querySelector('[data-go="alat"]'))p.innerHTML='Kesalahan seputar thawaf (3.1.3.7) dirangkum di modul <a href="#kesalahan" data-go="kesalahan" style="color:var(--accent)">Kesalahan Umum</a>. Penghitung putaran ada di bagian atas menu ini.'});
 $$('#v-sai p.muted').forEach(p=>{if(p.querySelector('[data-go="doa"]'))p.innerHTML='Dilakukan di Shafa dan di Marwah, sambil menghadap kiblat. Bacaan dzikir lengkap ada di bagian bawah menu ini.'});
 
 /* ---------- 2. Doa yang belum ada di tahapnya ---------- */

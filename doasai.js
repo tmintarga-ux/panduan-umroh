@@ -31,8 +31,8 @@ function pick(i){cur=i;$$('#lsTabs button').forEach(b=>b.classList.toggle('on',+
 box.addEventListener('click',e=>{const b=e.target.closest('[data-ls]');if(b)pick(+b.dataset.ls)});
 /* 2. Di penghitung sa'i: doa untuk lintasan yang sedang dijalani */
 const sc=$('#sCount');
-/* 3.5.7: lintasan ke-7 tanpa dzikir/doa di Marwah */
-$$('#v-sai .steps li').forEach(li=>{const n=li.querySelector('.n');if(n&&n.textContent.trim()==='3.5.7'){const d=li.querySelector('div');d&&d.insertAdjacentHTML('beforeend','<div class="tip" style="margin-top:8px"><b>Lintasan ke-7 (Shafa → Marwah):</b> dzikir dan doa terakhir dilakukan di Shafa. Begitu sampai di Marwah, sa\'i selesai, tidak berdzikir dan berdoa lagi.</div>')}});
+/* 3.3.7: lintasan ke-7 tanpa dzikir/doa di Marwah */
+$$('#v-sai .steps li').forEach(li=>{const n=li.querySelector('.n');if(n&&n.textContent.trim()==='3.3.7'){const d=li.querySelector('div');d&&d.insertAdjacentHTML('beforeend','<div class="tip" style="margin-top:8px"><b>Lintasan ke-7 (Shafa → Marwah):</b> dzikir dan doa terakhir dilakukan di Shafa. Begitu sampai di Marwah, sa\'i selesai, tidak berdzikir dan berdoa lagi.</div>')}});
 const fix7=()=>{const t=$('#sTip');if(sc&&t&&+sc.textContent===6)t.innerHTML='<b>Lintasan ke-7 (terakhir): Shafa → Marwah.</b> Dzikir dan doa terakhir di Shafa sebelum berangkat. Berdzikir dan berdoa bebas sepanjang jalan; di lampu hijau laki-laki berlari kecil. <b>Begitu sampai di Marwah, sa\'i selesai</b>, tidak berdzikir dan berdoa lagi.'};
 if(sc){const now=document.createElement('details');now.className='lsnow';
   const sd=document.querySelector('#v-alat .dist:last-of-type');

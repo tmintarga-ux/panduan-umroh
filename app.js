@@ -7,10 +7,10 @@ const views={
   ringkasan:["Ringkasan & Alur","Gambaran lengkap rangkaian umroh dari Miqat sampai Tahallul"],
   ihram:["Ihram","Bab 1 · Mandi, wewangian, niat, talbiyah dan catatan penting"],
   miqat:["Miqat","Bab 2 · Tempat memulai ibadah umroh"],
-  thawaf:["Thawaf","Bab 3 · Syarat, sunah dan tata cara mengelilingi Ka'bah 7 kali"],
-  maqam:["Maqam Ibrahim & Zamzam","3.4 · Shalat 2 rakaat, minum zamzam, menuju Shafa"],
-  sai:["Sa'i","3.5 · 7 lintasan antara Bukit Shafa dan Marwah"],
-  tahallul:["Tahallul","3.6 · Mencukur atau memotong rambut sebagai penutup umroh"],
+  thawaf:["Thawaf","3 · Masuk masjid · 3.1 · Syarat, sunah dan tata cara mengelilingi Ka'bah 7 kali"],
+  maqam:["Maqam Ibrahim & Zamzam","3.2 · Shalat 2 rakaat, minum zamzam, menuju Shafa"],
+  sai:["Sa'i","3.3 · 7 lintasan antara Bukit Shafa dan Marwah"],
+  tahallul:["Tahallul","3.4 · Mencukur atau memotong rambut sebagai penutup umroh"],
   doa:["Kumpulan Doa & Dzikir","Teks Arab, latin dan arti untuk setiap tahap"],
   larangan:["Larangan & Fidyah","Yang harus dijaga selama berihram dan tebusannya"],
   kesalahan:["Kesalahan Umum","Kekeliruan yang sering dilakukan jamaah"],
@@ -54,10 +54,10 @@ const J=[
  ['ihram','i-cloth','Ihram','Mandi, pakai ihram, niat & talbiyah','1'],
  ['miqat','i-pin','Miqat','Mulai berihram di batas miqat','2'],
  ['thawaf','i-home','Masuk Masjid','Baca doa masuk masjid','3'],
- ['thawaf','i-kaabah','Thawaf','Mengelilingi Ka\'bah 7 putaran','3.3'],
- ['maqam','i-pray','Maqam Ibrahim & Zamzam','Shalat 2 rakaat, minum zamzam','3.4'],
- ['sai','i-hill','Sa\'i Shafa–Marwah','Shafa → Marwah 7×','3.5'],
- ['tahallul','i-cut','Tahallul','Cukur / potong rambut','3.6']
+ ['thawaf','i-kaabah','Thawaf','Mengelilingi Ka\'bah 7 putaran','3.1'],
+ ['maqam','i-pray','Maqam Ibrahim & Zamzam','Shalat 2 rakaat, minum zamzam','3.2'],
+ ['sai','i-hill','Sa\'i Shafa–Marwah','Shafa → Marwah 7×','3.3'],
+ ['tahallul','i-cut','Tahallul','Cukur / potong rambut','3.4']
 ];
 const prog=store.get('prog3',[]);
 $('#journey').innerHTML=J.map((j,i)=>`<button class="jstep${prog.includes(i)?' done':''}" data-go="${j[0]}" data-i="${i}"><span class="ic"><svg style="stroke:var(--gold);fill:none;stroke-width:1.5"><use href="#${j[1]}"/></svg></span><span class="k">${j[4]}</span><b>${j[2]}</b><small>${j[3]}</small></button>`).join('');
@@ -103,7 +103,7 @@ $('#larKpi').innerHTML=`
 
 /* ---------- Kesalahan ---------- */
 const ERR=[
- ['Thawaf','3.3.7',[
+ ['Thawaf','3.1.3.7',[
    'Berhenti lama berdoa di depan Hajar Aswad (haditsnya lemah)',
    'Berdoa dengan suara keras',
    'Berswafoto (selfie) saat thawaf',
@@ -111,12 +111,12 @@ const ERR=[
    'Memberi isyarat ke Rukun Yamani',
    'Melakukan ramal saat suasana padat',
    'Ka\'bah berada di kanan atau belakang karena mengatur rombongan atau selfie']],
- ['Maqam Ibrahim','3.4.3',[
+ ['Maqam Ibrahim','3.2.3',[
    'Mengusap Maqam Ibrahim',
    'Memaksakan shalat tepat di belakang Maqam saat sangat ramai',
    'Shalat berlama-lama, padahal sunahnya ringan',
    'Berdoa lama di tempat shalat']],
- ['Zamzam & Tahallul','3.4.5 · 3.6.4',[
+ ['Zamzam & Tahallul','3.2.5 · 3.4.4',[
    'Menganggap minum zamzam wajib berdiri; boleh sambil duduk',
    'Mengusapkan zamzam ke bagian tubuh yang sakit; cukup diminum dengan niat sebagai obat',
    'Menganggap pemotong rambut harus orang yang sudah tahallul; mencukur sendiri tetap sah']]
@@ -148,7 +148,7 @@ function renderDoa(){const list=DOA.filter(d=>dc==='Semua'||d.s===dc);
   $$('#doaFilter button').forEach(b=>b.onclick=()=>{dc=b.dataset.c;store.set('dc',dc);renderDoa()})}
 renderDoa();
 {const zz=[...document.querySelectorAll('#v-maqam h3')].find(h=>/Minum Air Zamzam/.test(h.textContent));if(zz){const c=zz.closest('.card')||zz.parentNode;c.insertAdjacentHTML('beforeend','<div style="margin-top:12px">'+doaCard(DOA.find(d=>d.t==='Doa Minum Air Zamzam'))+'</div>')}}
-$('#saiDoa').innerHTML='<div class="card" style="margin-top:16px"><h3><span class="tag">3.5.2–3.5.3</span>Bacaan di Bukit Shafa</h3>'+DOA.slice(7,12).map(doaCard).join('')+'</div>';
+$('#saiDoa').innerHTML='<div class="card" style="margin-top:16px"><h3><span class="tag">3.3.2–3.3.3</span>Bacaan di Bukit Shafa</h3>'+DOA.slice(7,12).map(doaCard).join('')+'</div>';
 $('#pattern').innerHTML=['Dzikir','Doa','Dzikir','Doa','Dzikir'].map((x,i)=>`<span class="pill ${x==='Dzikir'?'s':'w'}" style="font-size:.8rem;padding:6px 12px;margin:0">${i+1}. ${x}</span>`).join('');
 
 /* ---------- Ka'bah diagram ---------- */
