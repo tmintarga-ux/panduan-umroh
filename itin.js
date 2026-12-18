@@ -43,12 +43,12 @@ const rk=$('#v-ringkasan>.kpis');
 const jr=$('#journey');
 if(rk)rk.remove();
 if(jr){
-  const K=[['Thawaf','7 putaran','Mulai sejajar Hajar Aswad, Ka\'bah di sisi kiri.','var(--blue)'],
-   ['Ramal','3 dari 7 putaran','Khusus laki-laki: berjalan cepat di 3 putaran pertama.','var(--warn)'],
-   ['Shalat sunah thawaf','2 rakaat','Membaca Al-Kafirun dan Al-Ikhlas.','var(--good)'],
-   ['Sa\'i','4 + 3 lintasan','Shafa → Marwah 4×, Marwah → Shafa 3×.','var(--gold)'],
-   ['Dzikir & doa di bukit','3 + 2','Dzikir 3 kali dan doa 2 kali, berselang.','var(--accent)']];
-  jr.insertAdjacentHTML('afterend',`<div class="jnote" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px">${K.map(k=>`<div style="display:flex;gap:10px;align-items:baseline"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:${k[3]};transform:translateY(-1px)"></span><div style="font-size:.84rem;line-height:1.4"><b>${k[0]}: <span style="color:${k[3]}">${k[1]}</span></b><br><span class="muted">${k[2]}</span></div></div>`).join('')}</div>`);
+  /* keterangan di bawah tiap tahap, sesuai kegiatannya (data-go) */
+  const K={thawaf:[['7 putaran','Mulai sejajar Hajar Aswad, Ka\'bah di sisi kiri','var(--blue)'],['Ramal 3 dari 7','Laki-laki berjalan cepat di 3 putaran pertama','var(--warn)']],
+   maqam:[['Shalat sunah 2 rakaat','Membaca Al-Kafirun & Al-Ikhlas','var(--good)']],
+   sai:[['4 + 3 lintasan','Shafa → Marwah 4×, Marwah → Shafa 3×','var(--gold)'],['Dzikir & doa di bukit 3 + 2','Dzikir 3 kali, doa 2 kali, berselang','var(--accent)']]};
+  const st2=document.createElement('style');st2.textContent='.jstep .jk{display:block;margin-top:6px;padding:6px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);text-align:left;font-size:.72rem;line-height:1.35;width:100%}.jstep .jk+.jk{margin-top:4px}.jstep .jk b{display:block;font-size:.74rem}.jstep .jk span{color:var(--muted)}';document.head.appendChild(st2);
+  $$('#journey .jstep').forEach(s=>{const k=K[s.dataset.go];if(k)s.insertAdjacentHTML('beforeend',k.map(x=>`<span class="jk" style="border-left:3px solid ${x[2]}"><b style="color:${x[2]}">${x[0]}</b><span>${x[1]}</span></span>`).join(''))});
 }
 
 /* ---------- 2a. Pola dzikir & doa di bukit: keterangan tiap langkah ---------- */
