@@ -38,6 +38,19 @@ const sapu=[...$$('#v-thawaf .doa')].find(d=>/Rabban/.test(d.textContent));
 if(sapu)sapu.insertAdjacentHTML('beforebegin',doa('Memulai Setiap Putaran (sejajar Hajar Aswad)','بِسْمِ اللهِ، اَللهُ أَكْبَرُ','Bismillah, Allahu Akbar','Dengan nama Allah, Allah Maha Besar.')+'<div style="height:10px"></div>');
 const dv=$('#v-doa');if(dv)dv.remove();
 
+/* ---------- 1b. Ringkasan: KPI angka dihapus, keterangannya pindah ke bawah Alur Ibadah ---------- */
+const rk=$('#v-ringkasan>.kpis');
+const jr=$('#journey');
+if(rk)rk.remove();
+if(jr){
+  const K=[['Thawaf','7 putaran','Mulai sejajar Hajar Aswad, Ka\'bah di sisi kiri.','var(--blue)'],
+   ['Ramal','3 dari 7 putaran','Khusus laki-laki: berjalan cepat di 3 putaran pertama.','var(--warn)'],
+   ['Shalat sunah thawaf','2 rakaat','Membaca Al-Kafirun dan Al-Ikhlas.','var(--good)'],
+   ['Sa\'i','4 + 3 lintasan','Shafa → Marwah 4×, Marwah → Shafa 3×.','var(--gold)'],
+   ['Dzikir & doa di bukit','3 + 2','Dzikir 3 kali dan doa 2 kali, berselang.','var(--accent)']];
+  jr.insertAdjacentHTML('afterend',`<div class="jnote" style="margin-top:18px;border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 18px">${K.map(k=>`<div style="display:flex;gap:10px;align-items:baseline"><span style="flex:none;width:8px;height:8px;border-radius:50%;background:${k[3]};transform:translateY(-1px)"></span><div style="font-size:.84rem;line-height:1.4"><b>${k[0]}: <span style="color:${k[3]}">${k[1]}</span></b><br><span class="muted">${k[2]}</span></div></div>`).join('')}</div>`);
+}
+
 /* ---------- 2a. Pola dzikir & doa di bukit: keterangan tiap langkah ---------- */
 const pat=$('#pattern');
 if(pat){
