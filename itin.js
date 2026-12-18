@@ -48,7 +48,7 @@ if(jr){
    maqam:[['Shalat sunah 2 rakaat','Membaca Al-Kafirun & Al-Ikhlas','var(--good)']],
    sai:[['4 + 3 lintasan','Shafa → Marwah 4×, Marwah → Shafa 3×','var(--gold)'],['Dzikir & doa di bukit 3 + 2','Dzikir 3 kali, doa 2 kali, berselang','var(--accent)']]};
   const st2=document.createElement('style');st2.textContent='.jstep .jk{display:block;margin-top:6px;padding:6px 8px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);text-align:left;font-size:.72rem;line-height:1.35;width:100%}.jstep .jk+.jk{margin-top:4px}.jstep .jk b{display:block;font-size:.74rem}.jstep .jk span{color:var(--muted)}';document.head.appendChild(st2);
-  $$('#journey .jstep').forEach(s=>{const k=K[s.dataset.go];if(k)s.insertAdjacentHTML('beforeend',k.map(x=>`<span class="jk" style="border-left:3px solid ${x[2]}"><b style="color:${x[2]}">${x[0]}</b><span>${x[1]}</span></span>`).join(''))});
+  $$('#journey .jstep').forEach(s=>{const k=s.querySelector('b').textContent==='Masuk Masjid'?null:K[s.dataset.go];if(k)s.insertAdjacentHTML('beforeend',k.map(x=>`<span class="jk" style="border-left:3px solid ${x[2]}"><b style="color:${x[2]}">${x[0]}</b><span>${x[1]}</span></span>`).join(''))});
 }
 
 /* ---------- 2a. Pola dzikir & doa di bukit: keterangan tiap langkah ---------- */
