@@ -13,3 +13,5 @@ Static web app (HTML/CSS/JS, no build step) deployed on Vercel at https://pandua
 - `manifest.webmanifest`, `sw.js` - installable app + network-first cache
 
 Any commit pushed to `main` is redeployed automatically by Vercel once the repository is connected to the project.
+
+Last update: Desember 2026 (menu baru: doa & penghitung di tiap tahap, Checklist Umroh).
